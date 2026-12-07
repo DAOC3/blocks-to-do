@@ -1,8 +1,14 @@
 import { useState } from 'react'
 import TaskCard from './TaskCard.jsx'
 
-function Column({ status, title, tasks, categories, onSelectTask, onMoveTask }) {
+const STATUS_ORDER = ['todo', 'in_progress', 'done']
+
+function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, isActive }) {
   const [isDragOver, setIsDragOver] = useState(false)
+
+  const statusIndex = STATUS_ORDER.indexOf(status)
+  const previousStatus = STATUS_ORDER[statusIndex - 1]
+  const nextStatus = STATUS_ORDER[statusIndex + 1]
 
   const handleDragOver = (event) => {
     event.preventDefault()
@@ -31,7 +37,7 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask }) 
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`rounded-2xl p-4 transition ${
+      className={`${isActive ? 'block' : 'hidden'} rounded-2xl p-4 transition sm:block ${
         isDragOver
           ? 'bg-brand-primary/10 ring-2 ring-brand-primary'
           : 'bg-brand-surface ring-1 ring-brand-ink/10'
@@ -52,6 +58,9 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask }) 
               task={task}
               category={category}
               onSelectTask={onSelectTask}
+              onMoveTask={onMoveTask}
+              previousStatus={previousStatus}
+              nextStatus={nextStatus}
             />
           )
         })}

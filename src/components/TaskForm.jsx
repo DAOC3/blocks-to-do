@@ -43,8 +43,8 @@ function TaskForm({
     <div
       className={
         isPanel
-          ? 'fixed inset-y-0 right-0 z-50 w-full max-w-md overflow-y-auto bg-white shadow-2xl'
-          : 'fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/50 p-4'
+          ? 'fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-full lg:max-w-md lg:rounded-none'
+          : 'fixed inset-0 z-50 flex items-end justify-center bg-brand-ink/50 sm:items-center sm:p-4'
       }
       role="dialog"
       aria-modal="true"
@@ -53,7 +53,11 @@ function TaskForm({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className={isPanel ? 'min-h-full p-6' : 'w-full max-w-md rounded-2xl bg-white p-6 shadow-xl'}
+        className={
+          isPanel
+            ? 'p-6 max-lg:animate-slide-up'
+            : 'max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 shadow-xl max-sm:animate-slide-up sm:max-h-[90dvh] sm:max-w-md sm:rounded-3xl'
+        }
       >
         <h2 className="font-display text-xl font-bold text-brand-ink">
           {isPanel ? 'Detalle de la tarea' : 'Nueva tarea'}
@@ -72,7 +76,7 @@ function TaskForm({
             placeholder="Escribir el informe"
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? 'task-title-error' : undefined}
-            className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
           />
           {titleError && (
             <p id="task-title-error" role="alert" className="mt-1 text-sm text-priority-high">
@@ -93,7 +97,7 @@ function TaskForm({
             rows={3}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
           />
         </div>
 
@@ -105,7 +109,7 @@ function TaskForm({
             id="task-category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
           >
             {categories.map((item) => (
               <option key={item.id} value={item.id}>
@@ -123,7 +127,7 @@ function TaskForm({
             id="task-priority"
             value={priority}
             onChange={(event) => setPriority(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
           >
             <option value="low">Baja</option>
             <option value="medium">Media</option>
@@ -140,7 +144,7 @@ function TaskForm({
               id="task-status"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+              className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
             >
               <option value="todo">Pendiente</option>
               <option value="in_progress">En progreso</option>
@@ -156,7 +160,7 @@ function TaskForm({
             <button
               type="button"
               onClick={onDeleteTask}
-              className="rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10"
+              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10"
             >
               Eliminar
             </button>
@@ -165,13 +169,13 @@ function TaskForm({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
+              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+              className="min-h-11 rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
             >
               Guardar tarea
             </button>

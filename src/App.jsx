@@ -45,6 +45,7 @@ function App() {
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false)
   const [selectedTaskId, setSelectedTaskId] = useState(null)
   const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false)
+  const [activeStatus, setActiveStatus] = useState('todo')
 
   useEffect(() => {
     try {
@@ -130,13 +131,15 @@ function App() {
 
   return (
     <main className="min-h-screen bg-brand-background font-sans text-brand-ink">
-      <div className="mx-auto w-full max-w-6xl px-6 py-8">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:py-8 lg:px-8">
         <div className="flex items-center justify-between">
-          <h1 className="font-display text-3xl font-bold text-brand-primary">Blocks To-Do</h1>
+          <h1 className="font-display text-2xl font-bold text-brand-primary sm:text-3xl">
+            Blocks To-Do
+          </h1>
           <button
             type="button"
             onClick={handleOpenTaskForm}
-            className="rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+            className="hidden min-h-11 items-center rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark sm:inline-flex"
           >
             Nueva tarea
           </button>
@@ -146,8 +149,18 @@ function App() {
           categories={board.categories}
           onSelectTask={setSelectedTaskId}
           onMoveTask={handleMoveTask}
+          activeStatus={activeStatus}
+          onSelectStatus={setActiveStatus}
         />
       </div>
+      <button
+        type="button"
+        onClick={handleOpenTaskForm}
+        aria-label="Nueva tarea"
+        className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-3xl leading-none font-bold text-white shadow-lg sm:hidden"
+      >
+        +
+      </button>
       {isTaskFormOpen && (
         <TaskForm
           variant="modal"

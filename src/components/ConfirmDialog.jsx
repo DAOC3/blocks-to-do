@@ -14,14 +14,14 @@ function ConfirmDialog({ onCancel, onConfirm }) {
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
+            className="min-h-11 rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
           >
             Cancelar
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="rounded-lg bg-priority-high px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+            className="min-h-11 rounded-lg bg-priority-high px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
           >
             Eliminar
           </button>

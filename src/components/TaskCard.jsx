@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const priorityDotClasses = {
   low: 'bg-priority-low',
   medium: 'bg-priority-medium',
@@ -10,18 +12,46 @@ const priorityTextClasses = {
   high: 'text-priority-high',
 }
 
-function TaskCard({ task, category, onSelectTask }) {
+function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, nextStatus }) {
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 639px)').matches,
+  )
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') {
+      return
+    }
+
+    const mediaQuery = window.matchMedia('(max-width: 639px)')
+    const handleChange = (event) => setIsMobile(event.matches)
+
+    setIsMobile(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  const handleMove = (event, targetStatus) => {
+    event.stopPropagation()
+    if (targetStatus) {
+      onMoveTask(task.id, targetStatus)
+    }
+  }
+
   return (
     <article
-      draggable
+      draggable={!isMobile}
       onDragStart={(event) => {
         event.dataTransfer.setData('text/plain', task.id)
         event.dataTransfer.effectAllowed = 'move'
       }}
       onClick={() => onSelectTask(task.id)}
-      className="cursor-grab rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md active:cursor-grabbing"
+      className={`rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md ${
+        isMobile ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
+      }`}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <span
           className="rounded-full px-2.5 py-1 text-xs font-semibold"
           style={{ color: category.color, backgroundColor: `${category.color}1A` }}
@@ -36,6 +66,26 @@ function TaskCard({ task, category, onSelectTask }) {
         </span>
       </div>
       <h3 className="mt-3 font-display text-base leading-snug font-semibold">{task.title}</h3>
+      <div className="mt-3 flex items-center justify-between sm:hidden">
+        <button
+          type="button"
+          disabled={!previousStatus}
+          onClick={(event) => handleMove(event, previousStatus)}
+          aria-label="Mover a la izquierda"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 disabled:opacity-40"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          disabled={!nextStatus}
+          onClick={(event) => handleMove(event, nextStatus)}
+          aria-label="Mover a la derecha"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 disabled:opacity-40"
+        >
+          →
+        </button>
+      </div>
     </article>
   )
 }
