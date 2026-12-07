@@ -50,20 +50,26 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, is
         </span>
       </div>
       <div className="mt-4 flex flex-col gap-4">
-        {tasks.map((task) => {
-          const category = categories.find((item) => item.id === task.category)
-          return (
-            <TaskCard
-              key={task.id}
-              task={task}
-              category={category}
-              onSelectTask={onSelectTask}
-              onMoveTask={onMoveTask}
-              previousStatus={previousStatus}
-              nextStatus={nextStatus}
-            />
-          )
-        })}
+        {tasks.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-brand-ink/20 px-4 py-6 text-center text-sm text-brand-muted">
+            No hay tareas por aquí todavía.
+          </p>
+        ) : (
+          tasks.map((task) => {
+            const category = categories.find((item) => item.id === task.category)
+            return (
+              <TaskCard
+                key={task.id}
+                task={task}
+                category={category}
+                onSelectTask={onSelectTask}
+                onMoveTask={onMoveTask}
+                previousStatus={previousStatus}
+                nextStatus={nextStatus}
+              />
+            )
+          })
+        )}
       </div>
     </section>
   )

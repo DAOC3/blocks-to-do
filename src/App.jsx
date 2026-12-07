@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
 import ConfirmDialog from './components/ConfirmDialog.jsx'
+import Header from './components/Header.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import { exampleBoard } from './data.js'
 
@@ -46,6 +47,8 @@ function App() {
   const [selectedTaskId, setSelectedTaskId] = useState(null)
   const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false)
   const [activeStatus, setActiveStatus] = useState('todo')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
   useEffect(() => {
     try {
@@ -58,10 +61,28 @@ function App() {
 
   const selectedTask = board.tasks.find((task) => task.id === selectedTaskId) ?? null
 
+  const normalizedSearch = searchQuery
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+
+  const filteredTasks = board.tasks.filter((task) => {
+    const matchesSearch =
+      !normalizedSearch ||
+      task.title
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .includes(normalizedSearch)
+    const matchesCategory = selectedCategory === 'all' || task.category === selectedCategory
+    return matchesSearch && matchesCategory
+  })
+
   const columns = columnDefinitions.map(({ status, title }) => ({
     status,
     title,
-    tasks: board.tasks.filter((task) => task.status === status),
+    tasks: filteredTasks.filter((task) => task.status === status),
   }))
 
   const handleCreateTask = (taskData) => {
@@ -132,18 +153,14 @@ function App() {
   return (
     <main className="min-h-screen bg-brand-background font-sans text-brand-ink">
       <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:py-8 lg:px-8">
-        <div className="flex items-center justify-between">
-          <h1 className="font-display text-2xl font-bold text-brand-primary sm:text-3xl">
-            Blocks To-Do
-          </h1>
-          <button
-            type="button"
-            onClick={handleOpenTaskForm}
-            className="hidden min-h-11 items-center rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark sm:inline-flex"
-          >
-            Nueva tarea
-          </button>
-        </div>
+        <Header
+          categories={board.categories}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          onCreateTask={handleOpenTaskForm}
+        />
         <Board
           columns={columns}
           categories={board.categories}
@@ -157,7 +174,7 @@ function App() {
         type="button"
         onClick={handleOpenTaskForm}
         aria-label="Nueva tarea"
-        className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-3xl leading-none font-bold text-white shadow-lg sm:hidden"
+        className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-3xl leading-none font-bold text-white shadow-lg focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:hidden"
       >
         +
       </button>

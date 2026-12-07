@@ -54,7 +54,7 @@ function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, ne
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span
           className="rounded-full px-2.5 py-1 text-xs font-semibold"
-          style={{ color: category.color, backgroundColor: `${category.color}1A` }}
+          style={{ color: category.color, backgroundColor: `${category.color}26` }}
         >
           {category.name}
         </span>
@@ -72,7 +72,7 @@ function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, ne
           disabled={!previousStatus}
           onClick={(event) => handleMove(event, previousStatus)}
           aria-label="Mover a la izquierda"
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 disabled:opacity-40"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-40"
         >
           ←
         </button>
@@ -81,7 +81,7 @@ function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, ne
           disabled={!nextStatus}
           onClick={(event) => handleMove(event, nextStatus)}
           aria-label="Mover a la derecha"
-          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 disabled:opacity-40"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-xl font-bold text-brand-primary ring-1 ring-brand-ink/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-40"
         >
           →
         </button>

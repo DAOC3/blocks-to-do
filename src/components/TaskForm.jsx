@@ -160,7 +160,7 @@ function TaskForm({
             <button
               type="button"
               onClick={onDeleteTask}
-              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10"
+              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Eliminar
             </button>
@@ -169,13 +169,13 @@ function TaskForm({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
+              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="min-h-11 rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+              className="min-h-11 rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Guardar tarea
             </button>

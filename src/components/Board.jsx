@@ -2,7 +2,7 @@ import Column from './Column.jsx'
 
 function Board({ columns, categories, onSelectTask, onMoveTask, activeStatus, onSelectStatus }) {
   return (
-    <section className="mt-4 sm:mt-8">
+    <section className="mt-4 sm:mt-6">
       <nav aria-label="Cambiar de estado" role="tablist" className="mb-4 grid grid-cols-3 gap-2 sm:hidden">
         {columns.map((column) => {
           const isActive = column.status === activeStatus
@@ -13,7 +13,7 @@ function Board({ columns, categories, onSelectTask, onMoveTask, activeStatus, on
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectStatus(column.status)}
-              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm leading-tight font-semibold ${
+              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm leading-tight font-semibold focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none ${
                 isActive
                   ? 'bg-brand-primary text-white shadow-sm'
                   : 'bg-brand-surface text-brand-ink ring-1 ring-brand-ink/10'
