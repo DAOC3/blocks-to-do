@@ -13,8 +13,13 @@ const priorityTextClasses = {
 function TaskCard({ task, category, onSelectTask }) {
   return (
     <article
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.setData('text/plain', task.id)
+        event.dataTransfer.effectAllowed = 'move'
+      }}
       onClick={() => onSelectTask(task.id)}
-      className="cursor-pointer rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md"
+      className="cursor-grab rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md active:cursor-grabbing"
     >
       <div className="flex items-center justify-between gap-3">
         <span

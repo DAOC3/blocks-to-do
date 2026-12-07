@@ -106,6 +106,17 @@ function App() {
     setSelectedTaskId(null)
   }
 
+  const handleMoveTask = (taskId, newStatus) => {
+    setBoard((currentBoard) => ({
+      ...currentBoard,
+      tasks: currentBoard.tasks.map((task) =>
+        task.id === taskId
+          ? { ...task, status: newStatus, updatedAt: new Date().toISOString() }
+          : task,
+      ),
+    }))
+  }
+
   const handleOpenTaskForm = () => {
     setSelectedTaskId(null)
     setIsTaskFormOpen(true)
@@ -124,7 +135,12 @@ function App() {
             Nueva tarea
           </button>
         </div>
-        <Board columns={columns} categories={board.categories} onSelectTask={setSelectedTaskId} />
+        <Board
+          columns={columns}
+          categories={board.categories}
+          onSelectTask={setSelectedTaskId}
+          onMoveTask={handleMoveTask}
+        />
       </div>
       {isTaskFormOpen && (
         <TaskForm
