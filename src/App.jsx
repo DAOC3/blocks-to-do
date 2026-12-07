@@ -156,7 +156,7 @@ function App() {
   }
 
   return (
-    <main className="min-h-screen bg-brand-background font-sans text-brand-ink">
+    <main className="pixel-bg min-h-screen font-sans text-brand-ink">
       <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 sm:px-6 sm:py-8 lg:px-8">
         <Header
           categories={board.categories}
@@ -181,7 +181,7 @@ function App() {
         type="button"
         onClick={handleOpenTaskForm}
         aria-label="Nueva tarea"
-        className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-3xl leading-none font-bold text-white shadow-lg focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:hidden"
+        className="btn-primary-pixel clip-pixel fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center text-3xl leading-none font-bold text-white shadow-lg focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:hidden"
       >
         +
       </button>

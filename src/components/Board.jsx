@@ -13,9 +13,9 @@ function Board({ columns, categories, onSelectTask, onMoveTask, activeStatus, on
               role="tab"
               aria-selected={isActive}
               onClick={() => onSelectStatus(column.status)}
-              className={`flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm leading-tight font-semibold focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none ${
+              className={`clip-pixel-sm flex min-h-11 items-center justify-center gap-1.5 px-2 py-2 font-display text-sm leading-tight font-semibold focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none ${
                 isActive
-                  ? 'bg-brand-primary text-white shadow-sm'
+                  ? 'btn-primary-pixel text-white shadow-sm'
                   : 'bg-brand-surface text-brand-ink ring-1 ring-brand-ink/10'
               }`}
             >

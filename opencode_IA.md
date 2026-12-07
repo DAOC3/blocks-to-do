@@ -33,6 +33,7 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 - **8 `b413e18`** — `Header` con búsqueda + filtro de categoría, estado vacío y pulido de foco.
 - **GitHub (tras la fase 8)** — repo `DAOC3/blocks-to-do` creado y `main` pusheado a petición expresa del usuario; desde ahí rige la regla de push solo bajo su aviso explícito.
 - **Modo oscuro (sin número de fase, commit solo local sin pushear)** — toggle de lámpara en `Header` junto a «Nueva tarea»; clase `dark` en `<html>` con inversión de tokens de marca (ver sección propia abajo).
+- **Estilo Conquer Blocks (sin número de fase, commit solo local sin pushear)** — réplica del sistema visual de conquerblocks.com: crema/tinta negra, Funnel Display + Ubuntu, degradado `#ffbf00→#ff4000` y botones con clip-path de píxel (ver Estilo visual).
 
 ## Arquitectura
 
@@ -68,13 +69,14 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 
 ## Estilo visual implementado (referencia para futuros cambios visuales)
 
-Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni en `G:\Mi unidad` (se buscó; solo hay reglas sin marca en `opencode.md`/`claud.md`). El usuario dijo «por ahora escoge los colores al azar con una paleta básica» → paleta rojo/azul/neutros **provisional**. Si entrega marca real, registrar aquí los valores exactos y cambiar solo los tokens `@theme` de `src/index.css`.
+Origen: el usuario pidió replicar el estilo de **conquerblocks.com** (antes escribió `concerblicks.com`, dominio inexistente sin DNS; lo corrigió a `conquerblocks.com`). Sistema observado en la web: fondo crema papel, tinta negra, titulares fuertes (su CSS usa Funnel Display; carga Oswald+Ubuntu), botones con degradado amarillo→naranja-rojo, esquinas/ bordes “de píxel” con clip-path y flecha ↗, y motivos de píxeles. Se adapta ese sistema visual sin copiar contenidos ni assets. Antes de esto hubo una paleta provisional rojo/azul elegida al azar a petición del usuario (el `CLAUDE.md` citado en la fase 0 nunca existió). Si entrega otra marca, registrar aquí valores exactos y cambiar tokens `@theme` de `src/index.css`.
 
-- Marca: primary `#dc2626`, primary-dark `#991b1b`, accent `#2563eb`, background `#ffffff`, surface `#f9fafb`, ink `#111827`, muted `#6b7280`.
+- Marca: primary `#ff7700`, primary-dark `#d96500`, accent `#ffbf00`, gradient-end `#ff4000`, background `#f4f0e6`, surface `#fffdf8`, ink `#0a0a0a`, muted `#525252`. Degradado principal: `linear-gradient(135deg, accent, gradient-end)` en `.btn-primary-pixel`.
 - Prioridades: low `#16a34a`, medium `#d97706`, high `#dc2626` (punto + texto en mayúsculas en la tarjeta).
 - Categorías (desde datos, excepción al token: estilo en línea): Trabajo `#6366f1`, Personal `#10b981`, Estudio `#f59e0b`. En tarjeta: texto de ese color sobre fondo mismo color al 15% (`26`); en chips: punto de color y, si está activo, fondo al 15% + `ring-2`.
-- Tipografía: tokens `--font-sans`/`--font-display` = `Inter, ui-sans-serif…`; **Inter no se carga como webfont** (fallback de sistema). Titulares y títulos de tarjeta en `font-display`.
+- Tipografía: Google Fonts cargadas en `index.html` — `Funnel Display` (500–800) en `--font-display` para titulares/botones/logotipo, y `Ubuntu` (400/500/700) en `--font-sans` para el resto. Logo de cabecera estilo Conquer: «BLOCKS» extrabold en mayúsculas + «To-Do» regular.
 - Forma/espaciado: contenedor `max-w-6xl` centrado, `px-4 sm:px-6 lg:px-8`, `pb-24` en móvil para que el FAB no tape la última tarjeta; columnas `rounded-2xl` con `p-4` y `ring-1`; tarjetas `rounded-xl bg-white p-4 shadow-sm hover:shadow-md`; huecos `gap-4 sm:gap-5 lg:gap-6` en tablero y `gap-4` entre tarjetas.
+- Píxel (firma Conquer): utilidades CSS en `index.css` — `.btn-primary-pixel` (degradado amarillo→naranja-rojo), `.clip-pixel`/`.clip-pixel-sm` (clip-path de esquinas escalonadas, sin `rounded-*` en botones), `.pixel-bg` en el `<main>` (papel crema con damero de píxeles al 2.5% de la tinta; en oscuro se invierte solo). Botones principales con flecha ↗ (`aria-hidden`). El cuadradito junto al título de columna es cuadrado plano naranja, sin clip (a 12px el clip se deforma).
 - Controles: patrón de foco visible en TODO botón/interactivo: `focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none`. Inputs/selects/textarea: `min-h-11 text-base` con anillo en `:focus`.
 - Vacío por columna: párrafo con borde discontinuo `border-dashed border-brand-ink/20`, texto muted centrado «No hay tareas por aquí todavía.»
 - Drag destacado: columna destino con `bg-brand-primary/10 ring-2 ring-brand-primary`.
@@ -90,7 +92,7 @@ Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni e
 
 - Botón en `Header`, **a la izquierda de «Nueva tarea»** y siempre visible (también en móvil, donde «Nueva tarea» se oculta): emoji 💡 con `aria-pressed` y etiqueta «Activar modo oscuro/claro». En claro la lámpara va encendida (sin filtro, opacidad 1); en oscuro va **apagada (escala de grises + opacidad 0.6)**.
 - Implementación Tailwind v4: `@custom-variant dark (&:where(.dark, .dark *))` en `index.css` y clase `dark` en `document.documentElement` desde un `useEffect` en `App` ligado a `isDarkMode`.
-- Truco principal: en `.dark` se redefinen los tokens `--color-brand-background/surface/ink/muted` a `#111827/#1f2937/#f9fafb/#9ca3af` (+ `color-scheme: dark`), así todas las utilidades de marca se invierten sin tocar cada componente. Solo los fondos `bg-white` fijos llevan `dark:` explícito: `dark:bg-brand-surface` en buscador, tarjetas, formulario (modal y panel) y diálogo; `dark:bg-brand-background` en inputs/selects/textarea del formulario.
+- Truco principal: en `.dark` se redefinen los tokens `--color-brand-background/surface/ink/muted` a `#0a0a0a/#171717/#fafafa/#a3a3a3` (+ `color-scheme: dark`), así todas las utilidades de marca se invierten sin tocar cada componente. Solo los fondos `bg-white` fijos llevan `dark:` explícito: `dark:bg-brand-surface` en buscador, tarjetas, formulario (modal y panel) y diálogo; `dark:bg-brand-background` en inputs/selects/textarea del formulario.
 - **No se persiste** el tema (sin clave nueva en localStorage): al recargar vuelve el modo claro. Si el usuario lo pide, persistir aparte sin mezclar con `blockstodo:v1`.
 - **Animación (corrección del usuario)**: el cambio de tema debe verse todo de golpe. La columna llevaba `transition` (150ms) y se quedaba desfasada respecto al resto al alternar claro/oscuro, lo que se veía raro; se eliminó la clase. De paso, el `slide-up` de las hojas inferiores pasó de 0.3s a **80ms** (casi instantáneo). No reintroducir transiciones lentas en tema/columnas.
 

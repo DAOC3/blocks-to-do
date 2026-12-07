@@ -160,7 +160,7 @@ function TaskForm({
             <button
               type="button"
               onClick={onDeleteTask}
-              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="clip-pixel-sm min-h-11 px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Eliminar
             </button>
@@ -169,15 +169,18 @@ function TaskForm({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="clip-pixel-sm min-h-11 px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="min-h-11 rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="btn-primary-pixel clip-pixel-sm min-h-11 px-5 py-2 font-display text-lg font-medium text-white shadow-sm focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              Guardar tarea
+              Guardar tarea{' '}
+              <span aria-hidden="true" className="ml-1">
+                ↗
+              </span>
             </button>
           </div>
         </div>

@@ -44,7 +44,10 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, is
       }`}
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-lg font-bold text-brand-ink">{title}</h2>
+        <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-wide text-brand-ink uppercase">
+          <span aria-hidden="true" className="inline-block h-3 w-3 bg-brand-primary" />
+          {title}
+        </h2>
         <span className="rounded-full bg-brand-primary/10 px-2.5 py-1 text-xs font-bold text-brand-primary">
           {tasks.length}
         </span>
