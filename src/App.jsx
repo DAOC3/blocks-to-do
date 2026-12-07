@@ -12,6 +12,16 @@ const columnDefinitions = [
   { status: 'done', title: 'Hecho' },
 ]
 
+function isValidBoard(board) {
+  return Boolean(
+    board &&
+      Array.isArray(board.tasks) &&
+      board.tasks.length > 0 &&
+      Array.isArray(board.categories) &&
+      board.categories.length > 0,
+  )
+}
+
 function loadInitialBoard() {
   try {
     const storedBoard = localStorage.getItem(STORAGE_KEY)
@@ -20,11 +30,7 @@ function loadInitialBoard() {
     }
 
     const parsedBoard = JSON.parse(storedBoard)
-    if (
-      !parsedBoard ||
-      !Array.isArray(parsedBoard.tasks) ||
-      !Array.isArray(parsedBoard.categories)
-    ) {
+    if (!isValidBoard(parsedBoard)) {
       return exampleBoard
     }
 
