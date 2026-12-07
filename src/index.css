@@ -35,7 +35,7 @@
 .dark {
   color-scheme: dark;
 
-  --color-brand-background: #0a0a0a;
+  --color-brand-background: #000000;
   --color-brand-surface: #171717;
   --color-brand-ink: #fafafa;
   --color-brand-muted: #a3a3a3;
@@ -43,10 +43,6 @@
 
 .pixel-bg {
   background-color: var(--color-brand-background);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--color-brand-ink) 2.5%, transparent) 50%, transparent 50%),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-brand-ink) 2.5%, transparent) 50%, transparent 50%);
-  background-size: 56px 56px;
 }
 
 .clip-pixel {

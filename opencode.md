@@ -33,9 +33,9 @@
 - Táctil: objetivos ≥44×44px; inputs a 16px (`text-base` + `min-h-11`) contra el zoom de iOS.
 - Filtros: búsqueda en vivo solo por título (insensible a acentos/mayúsculas) + chips de categoría («Todas»); se combinan y mandan en contadores de columnas y pestañas. Columna vacía: «No hay tareas por aquí todavía.».
 - Foco visible (`focus-visible`) en todos los controles. Crear/editar valida título no vacío (error bajo el campo); editar actualiza `updatedAt`; la descripción se guarda/edita pero no se pinta en la tarjeta.
-- Modo oscuro: botón 💡 junto a «Nueva tarea» (claro = lámpara encendida; oscuro = apagada en gris). Clase `dark` en `<html>`: los tokens de marca se invierten (fondo `#0a0a0a`, superficie `#171717`, tinta `#fafafa`) y los fondos blancos usan `dark:`. No se persiste: al recargar vuelve el claro.
+- Modo oscuro: botón 💡 junto a «Nueva tarea» (claro = lámpara encendida; oscuro = apagada en gris). Clase `dark` en `<html>`: los tokens de marca se invierten (fondo negro mate `#000000`, superficie `#171717`, tinta `#fafafa`), sin textura en ningún modo y los fondos blancos usan `dark:`. No se persiste: al recargar vuelve el claro.
 - Animaciones casi instantáneas: sin `transition` en las columnas (tema y resaltado de drag cambian al momento) y bottom sheet con `slide-up` de 80ms.
-- Estilo visual tipo **Conquer Blocks** (conquerblocks.com): fondo crema con píxeles, tinta negra, titulares Funnel Display y texto Ubuntu (Google Fonts); botones con degradado `#ffbf00→#ff4000`, esquinas de píxel y flecha ↗. Tokens en `index.css`: primary `#ff7700`, accent `#ffbf00`, gradient-end `#ff4000`, fondo `#f4f0e6`, superficie `#fffdf8`, tinta `#0a0a0a`, muted `#525252`; prioridades low `#16a34a`, medium `#d97706`, high `#dc2626`.
+- Estilo visual tipo **Conquer Blocks** (conquerblocks.com): fondo crema liso (sin textura de papel), tinta negra, titulares Funnel Display y texto Ubuntu (Google Fonts); botones con degradado `#ffbf00→#ff4000`, esquinas de píxel y flecha ↗. Tokens en `index.css`: primary `#ff7700`, accent `#ffbf00`, gradient-end `#ff4000`, fondo `#f4f0e6`, superficie `#fffdf8`, tinta `#0a0a0a`, muted `#525252`; prioridades low `#16a34a`, medium `#d97706`, high `#dc2626`.
 
 ## Git y verificación
 
