@@ -1,11 +1,21 @@
 import { useState } from 'react'
 
-function TaskForm({ categories, onClose, onCreateTask }) {
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [category, setCategory] = useState(categories[0].id)
-  const [priority, setPriority] = useState('medium')
+function TaskForm({
+  categories,
+  onClose,
+  onSaveTask,
+  task = null,
+  variant = 'modal',
+  onDeleteTask = null,
+}) {
+  const [title, setTitle] = useState(task?.title ?? '')
+  const [description, setDescription] = useState(task?.description ?? '')
+  const [category, setCategory] = useState(task?.category ?? categories[0].id)
+  const [priority, setPriority] = useState(task?.priority ?? 'medium')
+  const [status, setStatus] = useState(task?.status ?? 'todo')
   const [titleError, setTitleError] = useState('')
+
+  const isPanel = variant === 'panel'
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -15,11 +25,12 @@ function TaskForm({ categories, onClose, onCreateTask }) {
       return
     }
 
-    onCreateTask({
+    onSaveTask({
       title: title.trim(),
       description: description.trim(),
       category,
       priority,
+      status,
     })
   }
 
@@ -30,17 +41,23 @@ function TaskForm({ categories, onClose, onCreateTask }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/50 p-4"
+      className={
+        isPanel
+          ? 'fixed inset-y-0 right-0 z-50 w-full max-w-md overflow-y-auto bg-white shadow-2xl'
+          : 'fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/50 p-4'
+      }
       role="dialog"
       aria-modal="true"
-      aria-label="Nueva tarea"
+      aria-label={isPanel ? 'Detalle de la tarea' : 'Nueva tarea'}
     >
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+        className={isPanel ? 'min-h-full p-6' : 'w-full max-w-md rounded-2xl bg-white p-6 shadow-xl'}
       >
-        <h2 className="font-display text-xl font-bold text-brand-ink">Nueva tarea</h2>
+        <h2 className="font-display text-xl font-bold text-brand-ink">
+          {isPanel ? 'Detalle de la tarea' : 'Nueva tarea'}
+        </h2>
 
         <div className="mt-5">
           <label htmlFor="task-title" className="block text-sm font-semibold text-brand-ink">
@@ -114,20 +131,51 @@ function TaskForm({ categories, onClose, onCreateTask }) {
           </select>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            className="rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
-          >
-            Guardar tarea
-          </button>
+        {task && (
+          <div className="mt-4">
+            <label htmlFor="task-status" className="block text-sm font-semibold text-brand-ink">
+              Estado
+            </label>
+            <select
+              id="task-status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+              className="mt-1 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            >
+              <option value="todo">Pendiente</option>
+              <option value="in_progress">En progreso</option>
+              <option value="done">Hecho</option>
+            </select>
+          </div>
+        )}
+
+        <div
+          className={`mt-6 flex items-center gap-3 ${onDeleteTask ? 'justify-between' : 'justify-end'}`}
+        >
+          {onDeleteTask && (
+            <button
+              type="button"
+              onClick={onDeleteTask}
+              className="rounded-lg px-4 py-2 font-semibold text-priority-high hover:bg-priority-high/10"
+            >
+              Eliminar
+            </button>
+          )}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg px-4 py-2 font-semibold text-brand-muted hover:text-brand-ink"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              className="rounded-lg bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+            >
+              Guardar tarea
+            </button>
+          </div>
         </div>
       </form>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
+import ConfirmDialog from './components/ConfirmDialog.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import { exampleBoard } from './data.js'
 
@@ -36,6 +37,8 @@ function loadInitialBoard() {
 function App() {
   const [board, setBoard] = useState(loadInitialBoard)
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false)
+  const [selectedTaskId, setSelectedTaskId] = useState(null)
+  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -45,6 +48,8 @@ function App() {
       // still works in memory for the current session.
     }
   }, [board])
+
+  const selectedTask = board.tasks.find((task) => task.id === selectedTaskId) ?? null
 
   const columns = columnDefinitions.map(({ status, title }) => ({
     status,
@@ -72,6 +77,40 @@ function App() {
     setIsTaskFormOpen(false)
   }
 
+  const handleUpdateTask = (taskId, taskData) => {
+    setBoard((currentBoard) => ({
+      ...currentBoard,
+      tasks: currentBoard.tasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              title: taskData.title,
+              description: taskData.description,
+              status: taskData.status,
+              category: taskData.category,
+              priority: taskData.priority,
+              updatedAt: new Date().toISOString(),
+            }
+          : task,
+      ),
+    }))
+    setSelectedTaskId(null)
+  }
+
+  const handleDeleteTask = (taskId) => {
+    setBoard((currentBoard) => ({
+      ...currentBoard,
+      tasks: currentBoard.tasks.filter((task) => task.id !== taskId),
+    }))
+    setIsConfirmDialogOpen(false)
+    setSelectedTaskId(null)
+  }
+
+  const handleOpenTaskForm = () => {
+    setSelectedTaskId(null)
+    setIsTaskFormOpen(true)
+  }
+
   return (
     <main className="min-h-screen bg-brand-background font-sans text-brand-ink">
       <div className="mx-auto w-full max-w-6xl px-6 py-8">
@@ -79,19 +118,37 @@ function App() {
           <h1 className="font-display text-3xl font-bold text-brand-primary">Blocks To-Do</h1>
           <button
             type="button"
-            onClick={() => setIsTaskFormOpen(true)}
+            onClick={handleOpenTaskForm}
             className="rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
           >
             Nueva tarea
           </button>
         </div>
-        <Board columns={columns} categories={board.categories} />
+        <Board columns={columns} categories={board.categories} onSelectTask={setSelectedTaskId} />
       </div>
       {isTaskFormOpen && (
         <TaskForm
+          variant="modal"
           categories={board.categories}
           onClose={() => setIsTaskFormOpen(false)}
-          onCreateTask={handleCreateTask}
+          onSaveTask={handleCreateTask}
+        />
+      )}
+      {selectedTask && (
+        <TaskForm
+          key={selectedTask.id}
+          variant="panel"
+          task={selectedTask}
+          categories={board.categories}
+          onClose={() => setSelectedTaskId(null)}
+          onSaveTask={(taskData) => handleUpdateTask(selectedTask.id, taskData)}
+          onDeleteTask={() => setIsConfirmDialogOpen(true)}
+        />
+      )}
+      {isConfirmDialogOpen && selectedTask && (
+        <ConfirmDialog
+          onCancel={() => setIsConfirmDialogOpen(false)}
+          onConfirm={() => handleDeleteTask(selectedTask.id)}
         />
       )}
     </main>

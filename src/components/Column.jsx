@@ -1,6 +1,6 @@
 import TaskCard from './TaskCard.jsx'
 
-function Column({ title, tasks, categories }) {
+function Column({ title, tasks, categories, onSelectTask }) {
   return (
     <section className="rounded-2xl bg-brand-surface p-4 ring-1 ring-brand-ink/10">
       <div className="flex items-center justify-between">
@@ -12,7 +12,14 @@ function Column({ title, tasks, categories }) {
       <div className="mt-4 flex flex-col gap-4">
         {tasks.map((task) => {
           const category = categories.find((item) => item.id === task.category)
-          return <TaskCard key={task.id} task={task} category={category} />
+          return (
+            <TaskCard
+              key={task.id}
+              task={task}
+              category={category}
+              onSelectTask={onSelectTask}
+            />
+          )
         })}
       </div>
     </section>

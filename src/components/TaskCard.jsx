@@ -10,9 +10,12 @@ const priorityTextClasses = {
   high: 'text-priority-high',
 }
 
-function TaskCard({ task, category }) {
+function TaskCard({ task, category, onSelectTask }) {
   return (
-    <article className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10">
+    <article
+      onClick={() => onSelectTask(task.id)}
+      className="cursor-pointer rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md"
+    >
       <div className="flex items-center justify-between gap-3">
         <span
           className="rounded-full px-2.5 py-1 text-xs font-semibold"
