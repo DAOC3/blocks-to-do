@@ -32,6 +32,7 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 - **7 `6afe85c`** — responsive táctil (ver Visual/interacción).
 - **8 `b413e18`** — `Header` con búsqueda + filtro de categoría, estado vacío y pulido de foco.
 - **GitHub (tras la fase 8)** — repo `DAOC3/blocks-to-do` creado y `main` pusheado a petición expresa del usuario; desde ahí rige la regla de push solo bajo su aviso explícito.
+- **Modo oscuro (sin número de fase, commit solo local sin pushear)** — toggle de lámpara en `Header` junto a «Nueva tarea»; clase `dark` en `<html>` con inversión de tokens de marca (ver sección propia abajo).
 
 ## Arquitectura
 
@@ -84,6 +85,13 @@ Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni e
 - `<640px` móvil: 1 columna visible según pestaña (tabs con contador, `role="tablist"`), tarjetas **no arrastrables**, flechas ←/→ de 44px para mover de estado (con `stopPropagation` para no abrir el detalle; extremos desactivados), FAB «+» `sm:hidden`, cabecera sin botón «Nueva tarea», formularios bottom sheet (ancho completo, pegados abajo, máx. `92dvh` con scroll).
 - `640–1024px` tablet: 3 columnas visibles siempre; sin tabs/flechas/FAB; crear = modal centrado; editar = bottom sheet.
 - `≥1024px` escritorio: 3 columnas con `lg:gap-6`; editar = panel derecho fijo `max-w-md`; crear = modal; drag & drop nativo activo (`draggable`, `dataTransfer` con `text/plain` = id, `effectAllowed/dropEffect='move'`).
+
+## Modo oscuro
+
+- Botón en `Header`, **a la izquierda de «Nueva tarea»** y siempre visible (también en móvil, donde «Nueva tarea» se oculta): emoji 💡 con `aria-pressed` y etiqueta «Activar modo oscuro/claro». En claro la lámpara va encendida (sin filtro, opacidad 1); en oscuro va **apagada (escala de grises + opacidad 0.6)**.
+- Implementación Tailwind v4: `@custom-variant dark (&:where(.dark, .dark *))` en `index.css` y clase `dark` en `document.documentElement` desde un `useEffect` en `App` ligado a `isDarkMode`.
+- Truco principal: en `.dark` se redefinen los tokens `--color-brand-background/surface/ink/muted` a `#111827/#1f2937/#f9fafb/#9ca3af` (+ `color-scheme: dark`), así todas las utilidades de marca se invierten sin tocar cada componente. Solo los fondos `bg-white` fijos llevan `dark:` explícito: `dark:bg-brand-surface` en buscador, tarjetas, formulario (modal y panel) y diálogo; `dark:bg-brand-background` en inputs/selects/textarea del formulario.
+- **No se persiste** el tema (sin clave nueva en localStorage): al recargar vuelve el modo claro. Si el usuario lo pide, persistir aparte sin mezclar con `blockstodo:v1`.
 
 ## Filtros y búsqueda (fase 8)
 

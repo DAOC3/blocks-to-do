@@ -33,6 +33,7 @@
 - Táctil: objetivos ≥44×44px; inputs a 16px (`text-base` + `min-h-11`) contra el zoom de iOS.
 - Filtros: búsqueda en vivo solo por título (insensible a acentos/mayúsculas) + chips de categoría («Todas»); se combinan y mandan en contadores de columnas y pestañas. Columna vacía: «No hay tareas por aquí todavía.».
 - Foco visible (`focus-visible`) en todos los controles. Crear/editar valida título no vacío (error bajo el campo); editar actualiza `updatedAt`; la descripción se guarda/edita pero no se pinta en la tarjeta.
+- Modo oscuro: botón 💡 junto a «Nueva tarea» (claro = lámpara encendida; oscuro = apagada en gris). Clase `dark` en `<html>`: los tokens de marca se invierten (fondo `#111827`, superficie `#1f2937`, tinta `#f9fafb`) y los fondos blancos usan `dark:`. No se persiste: al recargar vuelve el claro.
 - Marca **provisional** (el `CLAUDE.md` citado nunca existió aquí): tokens en `index.css` — primary `#dc2626`, dark `#991b1b`, accent `#2563eb`, fondo `#ffffff`, superficie `#f9fafb`, tinta `#111827`, muted `#6b7280`; prioridades low `#16a34a`, medium `#d97706`, high `#dc2626`. Fuentes: token `Inter` con fallback de sistema (no se carga webfont). Si llega la marca real, cambiar solo estos tokens.
 
 ## Git y verificación

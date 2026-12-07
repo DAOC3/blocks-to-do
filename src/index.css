@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-primary: #dc2626;
   --color-brand-primary-dark: #991b1b;
@@ -27,4 +29,13 @@
       transform: translateY(0);
     }
   }
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-brand-background: #111827;
+  --color-brand-surface: #1f2937;
+  --color-brand-ink: #f9fafb;
+  --color-brand-muted: #9ca3af;
 }

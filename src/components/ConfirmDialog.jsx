@@ -6,7 +6,7 @@ function ConfirmDialog({ onCancel, onConfirm }) {
       aria-modal="true"
       aria-label="Confirmar eliminación"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl dark:bg-brand-surface">
         <p className="text-base text-brand-ink">
           ¿Eliminar esta tarea? Esta acción no se puede deshacer.
         </p>

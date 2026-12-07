@@ -5,6 +5,8 @@ function Header({
   selectedCategory,
   onSelectCategory,
   onCreateTask,
+  isDarkMode,
+  onToggleDarkMode,
 }) {
   return (
     <header>
@@ -12,13 +14,27 @@ function Header({
         <h1 className="font-display text-2xl font-bold text-brand-primary sm:text-3xl">
           Blocks To-Do
         </h1>
-        <button
-          type="button"
-          onClick={onCreateTask}
-          className="hidden min-h-11 items-center rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex"
-        >
-          Nueva tarea
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleDarkMode}
+            aria-label={isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+            aria-pressed={isDarkMode}
+            title={isDarkMode ? 'Activar modo claro' : 'Activar modo oscuro'}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-brand-surface text-2xl leading-none ring-1 ring-brand-ink/10 focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            <span aria-hidden="true" className={isDarkMode ? 'opacity-60 grayscale' : ''}>
+              💡
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={onCreateTask}
+            className="hidden min-h-11 items-center rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex"
+          >
+            Nueva tarea
+          </button>
+        </div>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -32,7 +48,7 @@ function Header({
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Buscar por título…"
-            className="min-h-11 w-full rounded-xl border border-brand-ink/20 bg-white px-4 py-2 text-base text-brand-ink placeholder:text-brand-muted focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-brand-ink/20 bg-white px-4 py-2 text-base text-brand-ink placeholder:text-brand-muted focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-surface"
           />
         </div>
 

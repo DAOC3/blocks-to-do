@@ -47,7 +47,7 @@ function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, ne
         event.dataTransfer.effectAllowed = 'move'
       }}
       onClick={() => onSelectTask(task.id)}
-      className={`rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md ${
+      className={`rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10 hover:shadow-md dark:bg-brand-surface ${
         isMobile ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'
       }`}
     >

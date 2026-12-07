@@ -43,7 +43,7 @@ function TaskForm({
     <div
       className={
         isPanel
-          ? 'fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-full lg:max-w-md lg:rounded-none'
+          ? 'fixed inset-x-0 bottom-0 z-50 max-h-[92dvh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl dark:bg-brand-surface lg:inset-y-0 lg:left-auto lg:right-0 lg:max-h-none lg:w-full lg:max-w-md lg:rounded-none'
           : 'fixed inset-0 z-50 flex items-end justify-center bg-brand-ink/50 sm:items-center sm:p-4'
       }
       role="dialog"
@@ -56,7 +56,7 @@ function TaskForm({
         className={
           isPanel
             ? 'p-6 max-lg:animate-slide-up'
-            : 'max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 shadow-xl max-sm:animate-slide-up sm:max-h-[90dvh] sm:max-w-md sm:rounded-3xl'
+            : 'max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 shadow-xl dark:bg-brand-surface max-sm:animate-slide-up sm:max-h-[90dvh] sm:max-w-md sm:rounded-3xl'
         }
       >
         <h2 className="font-display text-xl font-bold text-brand-ink">
@@ -76,7 +76,7 @@ function TaskForm({
             placeholder="Escribir el informe"
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? 'task-title-error' : undefined}
-            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
           />
           {titleError && (
             <p id="task-title-error" role="alert" className="mt-1 text-sm text-priority-high">
@@ -97,7 +97,7 @@ function TaskForm({
             rows={3}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
           />
         </div>
 
@@ -109,7 +109,7 @@ function TaskForm({
             id="task-category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
           >
             {categories.map((item) => (
               <option key={item.id} value={item.id}>
@@ -127,7 +127,7 @@ function TaskForm({
             id="task-priority"
             value={priority}
             onChange={(event) => setPriority(event.target.value)}
-            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
           >
             <option value="low">Baja</option>
             <option value="medium">Media</option>
@@ -144,7 +144,7 @@ function TaskForm({
               id="task-status"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none"
+              className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
             >
               <option value="todo">Pendiente</option>
               <option value="in_progress">En progreso</option>

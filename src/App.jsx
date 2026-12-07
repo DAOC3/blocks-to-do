@@ -49,6 +49,7 @@ function App() {
   const [activeStatus, setActiveStatus] = useState('todo')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const [isDarkMode, setIsDarkMode] = useState(false)
 
   useEffect(() => {
     try {
@@ -58,6 +59,10 @@ function App() {
       // still works in memory for the current session.
     }
   }, [board])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode)
+  }, [isDarkMode])
 
   const selectedTask = board.tasks.find((task) => task.id === selectedTaskId) ?? null
 
@@ -160,6 +165,8 @@ function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onCreateTask={handleOpenTaskForm}
+          isDarkMode={isDarkMode}
+          onToggleDarkMode={() => setIsDarkMode((current) => !current)}
         />
         <Board
           columns={columns}
