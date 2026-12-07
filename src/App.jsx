@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Board from './components/Board.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import { exampleBoard } from './data.js'
+
+const STORAGE_KEY = 'blockstodo:v1'
 
 const columnDefinitions = [
   { status: 'todo', title: 'Pendiente' },
@@ -9,9 +11,40 @@ const columnDefinitions = [
   { status: 'done', title: 'Hecho' },
 ]
 
+function loadInitialBoard() {
+  try {
+    const storedBoard = localStorage.getItem(STORAGE_KEY)
+    if (!storedBoard) {
+      return exampleBoard
+    }
+
+    const parsedBoard = JSON.parse(storedBoard)
+    if (
+      !parsedBoard ||
+      !Array.isArray(parsedBoard.tasks) ||
+      !Array.isArray(parsedBoard.categories)
+    ) {
+      return exampleBoard
+    }
+
+    return parsedBoard
+  } catch {
+    return exampleBoard
+  }
+}
+
 function App() {
-  const [board, setBoard] = useState(exampleBoard)
+  const [board, setBoard] = useState(loadInitialBoard)
   const [isTaskFormOpen, setIsTaskFormOpen] = useState(false)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(board))
+    } catch {
+      // Storage can be unavailable (for example, private browsing); the board
+      // still works in memory for the current session.
+    }
+  }, [board])
 
   const columns = columnDefinitions.map(({ status, title }) => ({
     status,
