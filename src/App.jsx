@@ -35,7 +35,10 @@ function loadInitialBoard() {
       return exampleBoard
     }
 
-    return parsedBoard
+    return {
+      ...parsedBoard,
+      tasks: parsedBoard.tasks.map((task) => ({ ...task, date: task.date ?? '' })),
+    }
   } catch {
     return exampleBoard
   }
@@ -84,10 +87,17 @@ function App() {
     return matchesSearch && matchesCategory
   })
 
+  const sortedTasks = [...filteredTasks].sort((a, b) => {
+    if (!a.date && !b.date) return 0
+    if (!a.date) return 1
+    if (!b.date) return -1
+    return a.date.localeCompare(b.date)
+  })
+
   const columns = columnDefinitions.map(({ status, title }) => ({
     status,
     title,
-    tasks: filteredTasks.filter((task) => task.status === status),
+    tasks: sortedTasks.filter((task) => task.status === status),
   }))
 
   const handleCreateTask = (taskData) => {
@@ -99,6 +109,7 @@ function App() {
       status: 'todo',
       category: taskData.category,
       priority: taskData.priority,
+      date: taskData.date,
       createdAt: now,
       updatedAt: now,
     }
@@ -122,6 +133,7 @@ function App() {
               status: taskData.status,
               category: taskData.category,
               priority: taskData.priority,
+              date: taskData.date,
               updatedAt: new Date().toISOString(),
             }
           : task,

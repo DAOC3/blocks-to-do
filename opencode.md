@@ -22,7 +22,8 @@
 
 ## Datos y persistencia
 
-- Modelo: `{version:1, tasks:[{id, title, description, status, category, priority, createdAt, updatedAt}], categories:[...]}`; `status: todo|in_progress|done`, `priority: low|medium|high`, fechas ISO 8601, ids con `crypto.randomUUID()`.
+- Modelo: `{version:1, tasks:[{id, title, description, status, category, priority, date, createdAt, updatedAt}], categories:[...]}`; `status: todo|in_progress|done`, `priority: low|medium|high`, `date` solo año-mes-día (`aaaa-mm-dd`), fechas ISO 8601, ids con `crypto.randomUUID()`.
+- Fecha **obligatoria** al crear/editar; cada columna se ordena por fecha ascendente (la más cercana primero) y la tarjeta muestra 📅 + fecha. Tareas antiguas sin fecha van al final.
 - Categorías: `trabajo #6366f1`, `personal #10b981`, `estudio #f59e0b` (su color se aplica desde los datos en tarjetas/chips).
 - Al arrancar: si la clave falta, está corrupta (try/catch) o está vacía/sin tareas o categorías → tablero de ejemplo. Un `useEffect` guarda el board en cada cambio. **Si borras todas las tareas, al recargar vuelven las de ejemplo.** Solo se persiste el board; filtros y UI no.
 

@@ -66,6 +66,12 @@ function TaskCard({ task, category, onSelectTask, onMoveTask, previousStatus, ne
         </span>
       </div>
       <h3 className="mt-3 font-display text-base leading-snug font-semibold">{task.title}</h3>
+      {task.date && (
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-brand-muted">
+          <span aria-hidden="true">📅</span>
+          {task.date}
+        </p>
+      )}
       <div className="mt-3 flex items-center justify-between sm:hidden">
         <button
           type="button"

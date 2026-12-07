@@ -13,7 +13,9 @@ function TaskForm({
   const [category, setCategory] = useState(task?.category ?? categories[0].id)
   const [priority, setPriority] = useState(task?.priority ?? 'medium')
   const [status, setStatus] = useState(task?.status ?? 'todo')
+  const [date, setDate] = useState(task?.date ?? '')
   const [titleError, setTitleError] = useState('')
+  const [dateError, setDateError] = useState('')
 
   const isPanel = variant === 'panel'
 
@@ -25,11 +27,17 @@ function TaskForm({
       return
     }
 
+    if (!date) {
+      setDateError('La fecha es obligatoria')
+      return
+    }
+
     onSaveTask({
       title: title.trim(),
       description: description.trim(),
       category,
       priority,
+      date,
       status,
     })
   }
@@ -37,6 +45,11 @@ function TaskForm({
   const handleTitleChange = (event) => {
     setTitle(event.target.value)
     setTitleError('')
+  }
+
+  const handleDateChange = (event) => {
+    setDate(event.target.value)
+    setDateError('')
   }
 
   return (
@@ -133,6 +146,27 @@ function TaskForm({
             <option value="medium">Media</option>
             <option value="high">Alta</option>
           </select>
+        </div>
+
+        <div className="mt-4">
+          <label htmlFor="task-date" className="block text-sm font-semibold text-brand-ink">
+            Fecha
+          </label>
+          <input
+            id="task-date"
+            type="date"
+            required
+            value={date}
+            onChange={handleDateChange}
+            aria-invalid={Boolean(dateError)}
+            aria-describedby={dateError ? 'task-date-error' : undefined}
+            className="mt-1 min-h-11 w-full rounded-lg border border-brand-ink/20 bg-white px-3 py-2 text-base text-brand-ink focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30 focus:outline-none dark:bg-brand-background"
+          />
+          {dateError && (
+            <p id="task-date-error" role="alert" className="mt-1 text-sm text-priority-high">
+              {dateError}
+            </p>
+          )}
         </div>
 
         {task && (

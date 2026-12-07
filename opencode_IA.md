@@ -34,6 +34,7 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 - **GitHub (tras la fase 8)** — repo `DAOC3/blocks-to-do` creado y `main` pusheado a petición expresa del usuario; desde ahí rige la regla de push solo bajo su aviso explícito.
 - **Modo oscuro (sin número de fase, commit solo local sin pushear)** — toggle de lámpara en `Header` junto a «Nueva tarea»; clase `dark` en `<html>` con inversión de tokens de marca (ver sección propia abajo).
 - **Estilo Conquer Blocks (sin número de fase, commit solo local sin pushear)** — réplica del sistema visual de conquerblocks.com: crema/tinta negra, Funnel Display + Ubuntu, degradado `#ffbf00→#ff4000` y botones con clip-path de píxel (ver Estilo visual).
+- **Fecha en tareas (sin número de fase, commit solo local sin pushear)** — campo `date` obligatorio en crear/editar y ordenación ascendente por fecha en todas las columnas (ver Modelo de datos).
 
 ## Arquitectura
 
@@ -52,13 +53,14 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 ```js
 { version: 1,
   tasks: [{ id, title, description, status: 'todo'|'in_progress'|'done',
-            category: id, priority: 'low'|'medium'|'high', createdAt, updatedAt }], // ISO 8601
+            category: id, priority: 'low'|'medium'|'high', date: 'aaaa-mm-dd', createdAt, updatedAt }], // ISO 8601
   categories: [ {id:'trabajo', name:'Trabajo', color:'#6366f1'},
                 {id:'personal', name:'Personal', color:'#10b981'},
                 {id:'estudio', name:'Estudio', color:'#f59e0b'} ] }
 ```
 
 - `description` se guarda y se edita en el formulario, pero **no se pinta en la tarjeta**.
+- `date` (solo año-mes-día) es **obligatoria** al crear/editar (input `type="date"` en `TaskForm`, mismo estilo que el resto; error «La fecha es obligatoria» bajo el campo). En `App`, las columnas se derivan de `sortedTasks`: orden ascendente por `date` (lexicográfico ISO = cronológico), y las tareas sin fecha (antiguas normalizadas a `''` al cargar) van al final. La tarjeta muestra 📅 + fecha en crudo. Las tareas de `data.js` llevan fechas desordenadas a propósito para que la ordenación se vea.
 - Al crear, `App` impone `status:'todo'` aunque el formulario lleve estado; al editar, el Estado es editable y mueve la tarjeta de columna.
 
 ## Persistencia (comportamiento decidido con el usuario)
