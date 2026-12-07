@@ -5,7 +5,7 @@
 - Datos en localStorage: clave `blockstodo:v1`. Un solo estado global en `App`; hijos por props. Tareas siempre localizadas por `id`, nunca por índice.
 - Trabajo por fases: SOLO lo que pida la fase actual. Al terminar: explicar brevemente qué se hizo y archivos tocados, y esperar verificación.
 - Nombres de código en inglés; comentarios solo donde aporten.
-- **Tras cada cambio, actualizar este archivo con lo importante** (estado, decisiones visuales/de interacción, avisos), pensado para el usuario y sobre todo para que el asistente conserve el contexto.
+- **Tras cada cambio, actualizar este archivo con lo esencial y el detalle en `opencode_IA.md`** (memoria del asistente: decisiones visuales/de interacción, avisos e información del usuario).
 
 ## Estado
 

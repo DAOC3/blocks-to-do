@@ -1,0 +1,103 @@
+# opencode_IA.md — Memoria detallada para el asistente
+
+Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks To-Do**: aquí va TODO lo importante que el usuario ha dicho o decidido, el estilo visual implementado (y el que dé en el futuro), el porqué de las decisiones y los avisos prácticos del entorno.
+
+- `opencode.md` = resumen corto para el usuario; `opencode_IA.md` = detalle para el asistente.
+- **Tras cada cambio**: actualizar ambos — lo esencial en `opencode.md`, el detalle (decisiones visuales, interacciones, trampas) aquí.
+- Si el usuario entrega información nueva (marca, colores, fuentes, preferencias…), anotarla aquí con sus valores exactos antes/junto con implementarla.
+
+## Cómo comunicarse con este usuario
+
+- Habla español, a veces con faltas y abreviaturas. Responder en español claro y sencillo; no corregir su ortografía.
+- Quiere respuestas **resumidas, no largas** (lo pidió expresamente). En fases: qué se hizo + archivos tocados + verificación + commit, breve, y esperar su verificación antes de seguir.
+- Trabaja **por fases numeradas** con commit al terminar cada una (mensaje exacto el que él dicta). No adelantarse a fases futuras: hacer solo lo pedido.
+
+## El proyecto en una vista
+
+- Kanban personal en `G:\Mi unidad\proyecto yt`: tres columnas **Pendiente / En progreso / Hecho**, tareas con título, descripción, categoría, prioridad y fechas.
+- Rama `main`, **sin remoto**. Identidad git local provisional: `ospin <ospin@localhost>` (no hay global; cambiar si el usuario quiere firmar con la suya).
+- Dev server: `http://localhost:5173/` mientras Vite siga en marcha (`npm run dev` con `npm.cmd` en PowerShell y PATH ajustado, ver Entorno).
+
+## Historia por fases (para no repetir ni contradecir decisiones)
+
+- **0 `c573bd8`** — Vite + React JS sin TS (`@types/*` y `oxlint` de la plantilla retirados a propósito) + Tailwind v4 como plugin. Limpieza de boilerplate (logos, `App.css`, assets). Commit inicial enmendado una vez para fijar la paleta provisional (hash viejo `0f4dc56` → `c573bd8`).
+- **1 `146734f`** — tablero estático `Board → Column → TaskCard` con tarjetas hardcodeadas (luego sustituidas).
+- **2 `85dd7d3`** — modelo en `src/data.js` (ver abajo), `useState(exampleBoard)` en `App`, columnas filtrando por `status`, `key={task.id}`, contadores por columna. Las tarjetas hardcodeadas desaparecieron.
+- **3 `317111f`** — «Nueva tarea» + `TaskForm` en modal, controlado con `useState`, título obligatorio con error junto al campo. La nueva tarea nace con `crypto.randomUUID()`, `status:'todo'` y fechas actuales.
+- **4 `341ccdf`** — persistencia en localStorage (abajo).
+- **5 `a0cd5f7`** — clic en tarjeta abre panel de detalle reutilizando `TaskForm` (con campo Estado solo al editar); guardar actualiza `updatedAt` conservando `id`/`createdAt`; eliminar protegido por `ConfirmDialog`. Todo por `id`, nunca por índice.
+- **6 `4d14bc5`** — drag & drop nativo HTML5, sin librerías.
+- **fix `879666a`** — sin tareas guardadas, al recargar vuelven las de ejemplo (ver Persistencia).
+- **7 `6afe85c`** — responsive táctil (ver Visual/interacción).
+- **8 `b413e18`** — `Header` con búsqueda + filtro de categoría, estado vacío y pulido de foco.
+
+## Arquitectura
+
+- `src/App.jsx` — único estado global `board` + UI (form abierto, `selectedTaskId`, confirmación, `activeStatus` móvil, `searchQuery`, `selectedCategory`). Handlers: crear/editar/eliminar/mover y filtrado. Ojo: **solo se persiste `board`**; filtros, pestaña y selección se reinician al recargar.
+- `src/data.js` — `exampleBoard` (8 tareas: 3/2/3; ids `crypto.randomUUID()` al importar; fechas fijas de ejemplo).
+- `src/components/Header.jsx` — título, «Nueva tarea» (≥640px), buscador y chips.
+- `src/components/Board.jsx` — pestañas móviles con contador + rejilla de columnas.
+- `src/components/Column.jsx` — contador, `onDragOver/onDragLeave/onDrop`, estado vacío, estados anterior/siguiente para las flechas.
+- `src/components/TaskCard.jsx` — click → detalle; drag solo desktop; flechas móvil; `matchMedia('(max-width: 639px)')` con guarda para entornos sin `matchMedia` (jsdom).
+- `src/components/TaskForm.jsx` — un solo formulario para crear y editar (`variant="modal"|"panel"`, prop `task` precarga valores, `key={task.id}` al montar para cambiar de tarea).
+- `src/components/ConfirmDialog.jsx` — texto exacto: «¿Eliminar esta tarea? Esta acción no se puede deshacer.»
+- `src/index.css` — Tailwind v4, tema en `@theme`, keyframes `slide-up`.
+
+## Modelo de datos exacto
+
+```js
+{ version: 1,
+  tasks: [{ id, title, description, status: 'todo'|'in_progress'|'done',
+            category: id, priority: 'low'|'medium'|'high', createdAt, updatedAt }], // ISO 8601
+  categories: [ {id:'trabajo', name:'Trabajo', color:'#6366f1'},
+                {id:'personal', name:'Personal', color:'#10b981'},
+                {id:'estudio', name:'Estudio', color:'#f59e0b'} ] }
+```
+
+- `description` se guarda y se edita en el formulario, pero **no se pinta en la tarjeta**.
+- Al crear, `App` impone `status:'todo'` aunque el formulario lleve estado; al editar, el Estado es editable y mueve la tarjeta de columna.
+
+## Persistencia (comportamiento decidido con el usuario)
+
+- Clave `blockstodo:v1`; `useEffect` guarda `JSON.stringify(board)` en cada cambio, incluido el montaje.
+- `loadInitialBoard()`: try/catch sobre `getItem`+`JSON.parse`. Válido solo con `tasks` y `categories` arrays **no vacíos** (`isValidBoard()`). Si falta, corrupto o vacío → `exampleBoard`.
+- **Si el usuario borra todas las tareas, en esa sesión el tablero queda vacío, pero al recargar vuelven las de ejemplo** (corrección pedida por él: «debería de haber unos de ejemplo»). No tratarlo como bug.
+
+## Estilo visual implementado (referencia para futuros cambios visuales)
+
+Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni en `G:\Mi unidad` (se buscó; solo hay reglas sin marca en `opencode.md`/`claud.md`). El usuario dijo «por ahora escoge los colores al azar con una paleta básica» → paleta rojo/azul/neutros **provisional**. Si entrega marca real, registrar aquí los valores exactos y cambiar solo los tokens `@theme` de `src/index.css`.
+
+- Marca: primary `#dc2626`, primary-dark `#991b1b`, accent `#2563eb`, background `#ffffff`, surface `#f9fafb`, ink `#111827`, muted `#6b7280`.
+- Prioridades: low `#16a34a`, medium `#d97706`, high `#dc2626` (punto + texto en mayúsculas en la tarjeta).
+- Categorías (desde datos, excepción al token: estilo en línea): Trabajo `#6366f1`, Personal `#10b981`, Estudio `#f59e0b`. En tarjeta: texto de ese color sobre fondo mismo color al 15% (`26`); en chips: punto de color y, si está activo, fondo al 15% + `ring-2`.
+- Tipografía: tokens `--font-sans`/`--font-display` = `Inter, ui-sans-serif…`; **Inter no se carga como webfont** (fallback de sistema). Titulares y títulos de tarjeta en `font-display`.
+- Forma/espaciado: contenedor `max-w-6xl` centrado, `px-4 sm:px-6 lg:px-8`, `pb-24` en móvil para que el FAB no tape la última tarjeta; columnas `rounded-2xl` con `p-4` y `ring-1`; tarjetas `rounded-xl bg-white p-4 shadow-sm hover:shadow-md`; huecos `gap-4 sm:gap-5 lg:gap-6` en tablero y `gap-4` entre tarjetas.
+- Controles: patrón de foco visible en TODO botón/interactivo: `focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:outline-none`. Inputs/selects/textarea: `min-h-11 text-base` con anillo en `:focus`.
+- Vacío por columna: párrafo con borde discontinuo `border-dashed border-brand-ink/20`, texto muted centrado «No hay tareas por aquí todavía.»
+- Drag destacado: columna destino con `bg-brand-primary/10 ring-2 ring-brand-primary`.
+- Animación: token `--animate-slide-up` + `@keyframes slide-up` en `index.css`; se usa solo bajo los breakpoints de hoja inferior (`max-sm:` al crear, `max-lg:` al editar).
+
+## Interacción por breakpoint (no romper al tocar esto)
+
+- `<640px` móvil: 1 columna visible según pestaña (tabs con contador, `role="tablist"`), tarjetas **no arrastrables**, flechas ←/→ de 44px para mover de estado (con `stopPropagation` para no abrir el detalle; extremos desactivados), FAB «+» `sm:hidden`, cabecera sin botón «Nueva tarea», formularios bottom sheet (ancho completo, pegados abajo, máx. `92dvh` con scroll).
+- `640–1024px` tablet: 3 columnas visibles siempre; sin tabs/flechas/FAB; crear = modal centrado; editar = bottom sheet.
+- `≥1024px` escritorio: 3 columnas con `lg:gap-6`; editar = panel derecho fijo `max-w-md`; crear = modal; drag & drop nativo activo (`draggable`, `dataTransfer` con `text/plain` = id, `effectAllowed/dropEffect='move'`).
+
+## Filtros y búsqueda (fase 8)
+
+- Búsqueda: solo por **título**, en vivo al teclear (sin botón), insensible a acentos/mayúsculas (normaliza NFD y quita diacríticos en `App`). Escribir `presentacion` encuentra `presentación`.
+- Categoría: chips «Todas» + una por categoría (valor `'all'` o el `id`); color desde los datos.
+- Se combinan con AND; contadores de columna **y** de pestañas móviles muestran lo filtrado. Los handlers (crear/editar/mover/borrar) operan sobre el board completo, no sobre lo filtrado.
+
+## Entorno y trampas conocidas (ahorra re-diagnosticar)
+
+- `node`/`npm`/`git` no estaban en PATH en esta sesión. Portables usados: Node 26 en `C:\Users\ospin\AppData\Local\Temp\opencode\tools\node-extract\node-v26.14.0-win-x64` y Git (MinGit) en `...\tools\mingit\cmd`. Anteponerlos a `$env:PATH` por comando; en PowerShell usar `npm.cmd` (la política bloquea `npm.ps1`).
+- La carpeta vive en `G:` (disco sincronizado): `npm install` directo falló con `EBADF/EPERM` al escribir `node_modules`. Método bueno: instalar en staging en `C:\Users\ospin\AppData\Local\Temp\opencode\build-blockstodo`, copiar `package.json`/`package-lock.json` y `node_modules` con robocopy. El build en `G:` sí funciona.
+- Vite dev quedó sirviendo en `127.0.0.1:5173` (background). Ojo: el scaffold inicial por una ruta con espacios creó temporalmente una subcarpeta de nombre corrupto que se movió a la raíz; no repetir argumentos de ruta absoluta con espacios a `npm create` a través de cmd.
+- Verificaciones fiables sin instalar nada: `npm run build` + Edge headless (`--dump-dom`/`--screenshot` y CDP por puerto 9223 con scripts temporales `verify-*.mjs` en `Temp\opencode`; en esas pruebas, sembrar/recargar localStorage y imitar viewports 375/768/1280). Cerrar los Edge de prueba al acabar.
+
+## Pendiente / a futuro
+
+- Nada de funcionalidad pendiente: fases 0–8 hechas y verificadas por el usuario según sus mensajes.
+- Si el usuario pasa su `CLAUDE.md`, otra paleta o fuentes: anotar aquí los valores exactos y la fecha, cambiar tokens en `index.css`, mantener el resumen en `opencode.md`.
+- Si pide más cambios visuales: seguir este estilo (tokens, radios, foco, 44px/16px) salvo que diga lo contrario, y registrar la decisión aquí.
