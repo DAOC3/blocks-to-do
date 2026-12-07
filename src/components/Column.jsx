@@ -3,6 +3,12 @@ import TaskCard from './TaskCard.jsx'
 
 const STATUS_ORDER = ['todo', 'in_progress', 'done']
 
+const dragOverClassesByStatus = {
+  todo: 'bg-brand-primary/10 ring-2 ring-brand-primary',
+  in_progress: 'bg-priority-medium/10 ring-2 ring-priority-medium',
+  done: 'bg-priority-low/10 ring-2 ring-priority-low',
+}
+
 function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, isActive }) {
   const [isDragOver, setIsDragOver] = useState(false)
 
@@ -39,13 +45,13 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, is
       onDrop={handleDrop}
       className={`${isActive ? 'block' : 'hidden'} rounded-2xl p-4 sm:block ${
         isDragOver
-          ? 'bg-brand-primary/10 ring-2 ring-brand-primary'
+          ? dragOverClassesByStatus[status]
           : 'bg-brand-surface ring-1 ring-brand-ink/10'
       }`}
     >
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 font-display text-lg font-bold tracking-wide text-brand-ink uppercase">
-          <span aria-hidden="true" className="inline-block h-3 w-3 bg-brand-primary" />
+          <span aria-hidden="true" className="inline-block h-3 w-3 rounded-full bg-brand-primary" />
           {title}
         </h2>
         <span className="rounded-full bg-brand-primary/10 px-2.5 py-1 text-xs font-bold text-brand-primary">

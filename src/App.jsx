@@ -6,6 +6,7 @@ import TaskForm from './components/TaskForm.jsx'
 import { exampleBoard } from './data.js'
 
 const STORAGE_KEY = 'blockstodo:v1'
+const THEME_STORAGE_KEY = 'blockstodo:theme'
 
 const columnDefinitions = [
   { status: 'todo', title: 'Pendiente' },
@@ -52,7 +53,13 @@ function App() {
   const [activeStatus, setActiveStatus] = useState('todo')
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
-  const [isDarkMode, setIsDarkMode] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
+    } catch {
+      return false
+    }
+  })
 
   useEffect(() => {
     try {
@@ -65,6 +72,12 @@ function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDarkMode)
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, isDarkMode ? 'dark' : 'light')
+    } catch {
+      // Theme preference simply will not persist if storage is unavailable.
+    }
   }, [isDarkMode])
 
   const selectedTask = board.tasks.find((task) => task.id === selectedTaskId) ?? null

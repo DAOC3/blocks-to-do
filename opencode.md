@@ -23,7 +23,7 @@
 ## Datos y persistencia
 
 - Modelo: `{version:1, tasks:[{id, title, description, status, category, priority, date, createdAt, updatedAt}], categories:[...]}`; `status: todo|in_progress|done`, `priority: low|medium|high`, `date` solo año-mes-día (`aaaa-mm-dd`), fechas ISO 8601, ids con `crypto.randomUUID()`.
-- Fecha **obligatoria** al crear/editar; cada columna se ordena por fecha ascendente (la más cercana primero) y la tarjeta muestra 📅 + fecha. Tareas antiguas sin fecha van al final.
+- Fecha **obligatoria** al crear/editar mediante popup propio día/mes/año (sin fechas pasadas); cada columna se ordena por fecha ascendente (la más cercana primero) y la tarjeta muestra la fecha sin emoji. Tareas antiguas sin fecha van al final.
 - Categorías: `trabajo #6366f1`, `personal #10b981`, `estudio #f59e0b` (su color se aplica desde los datos en tarjetas/chips).
 - Al arrancar: si la clave falta, está corrupta (try/catch) o está vacía/sin tareas o categorías → tablero de ejemplo. Un `useEffect` guarda el board en cada cambio. **Si borras todas las tareas, al recargar vuelven las de ejemplo.** Solo se persiste el board; filtros y UI no.
 
@@ -34,7 +34,7 @@
 - Táctil: objetivos ≥44×44px; inputs a 16px (`text-base` + `min-h-11`) contra el zoom de iOS.
 - Filtros: búsqueda en vivo solo por título (insensible a acentos/mayúsculas) + chips de categoría («Todas»); se combinan y mandan en contadores de columnas y pestañas. Columna vacía: «No hay tareas por aquí todavía.».
 - Foco visible (`focus-visible`) en todos los controles. Crear/editar valida título no vacío (error bajo el campo); editar actualiza `updatedAt`; la descripción se guarda/edita pero no se pinta en la tarjeta.
-- Modo oscuro: botón 💡 junto a «Nueva tarea» (claro = lámpara encendida; oscuro = apagada en gris). Clase `dark` en `<html>`: los tokens de marca se invierten (fondo negro mate `#000000`, superficie `#171717`, tinta `#fafafa`), sin textura en ningún modo y los fondos blancos usan `dark:`. No se persiste: al recargar vuelve el claro.
+- Modo oscuro: botón 💡 junto a «Nueva tarea» (claro = lámpara encendida; oscuro = apagada en gris). Clase `dark` en `<html>`: los tokens de marca se invierten (fondo negro mate `#000000`, superficie `#171717`, tinta `#fafafa`), sin textura en ningún modo y los fondos blancos usan `dark:`. El tema se guarda en `blockstodo:theme` y persiste al recargar.
 - Animaciones casi instantáneas: sin `transition` en las columnas (tema y resaltado de drag cambian al momento) y bottom sheet con `slide-up` de 80ms.
 - Estilo visual tipo **Conquer Blocks** (conquerblocks.com): fondo crema liso (sin textura de papel), tinta negra, titulares Funnel Display y texto Ubuntu (Google Fonts); botones con degradado `#ffbf00→#ff4000`, esquinas de píxel y flecha ↗. Tokens en `index.css`: primary `#ff7700`, accent `#ffbf00`, gradient-end `#ff4000`, fondo `#f4f0e6`, superficie `#fffdf8`, tinta `#0a0a0a`, muted `#525252`; prioridades low `#16a34a`, medium `#d97706`, high `#dc2626`.
 
