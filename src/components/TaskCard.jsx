@@ -1,9 +1,3 @@
-const categoryClasses = {
-  Trabajo: 'bg-category-work/10 text-category-work',
-  Personal: 'bg-category-personal/10 text-category-personal',
-  Estudio: 'bg-category-study/10 text-category-study',
-}
-
 const priorityDotClasses = {
   low: 'bg-priority-low',
   medium: 'bg-priority-medium',
@@ -16,14 +10,15 @@ const priorityTextClasses = {
   high: 'text-priority-high',
 }
 
-function TaskCard({ task }) {
+function TaskCard({ task, category }) {
   return (
     <article className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-ink/10">
       <div className="flex items-center justify-between gap-3">
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${categoryClasses[task.category]}`}
+          className="rounded-full px-2.5 py-1 text-xs font-semibold"
+          style={{ color: category.color, backgroundColor: `${category.color}1A` }}
         >
-          {task.category}
+          {category.name}
         </span>
         <span
           className={`flex items-center gap-1.5 text-xs font-semibold uppercase ${priorityTextClasses[task.priority]}`}
