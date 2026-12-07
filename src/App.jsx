@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Board from './components/Board.jsx'
+import TaskForm from './components/TaskForm.jsx'
 import { exampleBoard } from './data.js'
 
 const columnDefinitions = [
@@ -9,7 +10,8 @@ const columnDefinitions = [
 ]
 
 function App() {
-  const [board] = useState(exampleBoard)
+  const [board, setBoard] = useState(exampleBoard)
+  const [isTaskFormOpen, setIsTaskFormOpen] = useState(false)
 
   const columns = columnDefinitions.map(({ status, title }) => ({
     status,
@@ -17,12 +19,48 @@ function App() {
     tasks: board.tasks.filter((task) => task.status === status),
   }))
 
+  const handleCreateTask = (taskData) => {
+    const now = new Date().toISOString()
+    const newTask = {
+      id: crypto.randomUUID(),
+      title: taskData.title,
+      description: taskData.description,
+      status: 'todo',
+      category: taskData.category,
+      priority: taskData.priority,
+      createdAt: now,
+      updatedAt: now,
+    }
+
+    setBoard((currentBoard) => ({
+      ...currentBoard,
+      tasks: [...currentBoard.tasks, newTask],
+    }))
+    setIsTaskFormOpen(false)
+  }
+
   return (
     <main className="min-h-screen bg-brand-background font-sans text-brand-ink">
       <div className="mx-auto w-full max-w-6xl px-6 py-8">
-        <h1 className="font-display text-3xl font-bold text-brand-primary">Blocks To-Do</h1>
+        <div className="flex items-center justify-between">
+          <h1 className="font-display text-3xl font-bold text-brand-primary">Blocks To-Do</h1>
+          <button
+            type="button"
+            onClick={() => setIsTaskFormOpen(true)}
+            className="rounded-xl bg-brand-primary px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-primary-dark"
+          >
+            Nueva tarea
+          </button>
+        </div>
         <Board columns={columns} categories={board.categories} />
       </div>
+      {isTaskFormOpen && (
+        <TaskForm
+          categories={board.categories}
+          onClose={() => setIsTaskFormOpen(false)}
+          onCreateTask={handleCreateTask}
+        />
+      )}
     </main>
   )
 }
