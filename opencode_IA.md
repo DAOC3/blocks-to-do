@@ -92,6 +92,7 @@ Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni e
 - Implementación Tailwind v4: `@custom-variant dark (&:where(.dark, .dark *))` en `index.css` y clase `dark` en `document.documentElement` desde un `useEffect` en `App` ligado a `isDarkMode`.
 - Truco principal: en `.dark` se redefinen los tokens `--color-brand-background/surface/ink/muted` a `#111827/#1f2937/#f9fafb/#9ca3af` (+ `color-scheme: dark`), así todas las utilidades de marca se invierten sin tocar cada componente. Solo los fondos `bg-white` fijos llevan `dark:` explícito: `dark:bg-brand-surface` en buscador, tarjetas, formulario (modal y panel) y diálogo; `dark:bg-brand-background` en inputs/selects/textarea del formulario.
 - **No se persiste** el tema (sin clave nueva en localStorage): al recargar vuelve el modo claro. Si el usuario lo pide, persistir aparte sin mezclar con `blockstodo:v1`.
+- **Animación (corrección del usuario)**: el cambio de tema debe verse todo de golpe. La columna llevaba `transition` (150ms) y se quedaba desfasada respecto al resto al alternar claro/oscuro, lo que se veía raro; se eliminó la clase. De paso, el `slide-up` de las hojas inferiores pasó de 0.3s a **80ms** (casi instantáneo). No reintroducir transiciones lentas en tema/columnas.
 
 ## Filtros y búsqueda (fase 8)
 

@@ -37,7 +37,7 @@ function Column({ status, title, tasks, categories, onSelectTask, onMoveTask, is
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`${isActive ? 'block' : 'hidden'} rounded-2xl p-4 transition sm:block ${
+      className={`${isActive ? 'block' : 'hidden'} rounded-2xl p-4 sm:block ${
         isDragOver
           ? 'bg-brand-primary/10 ring-2 ring-brand-primary'
           : 'bg-brand-surface ring-1 ring-brand-ink/10'
