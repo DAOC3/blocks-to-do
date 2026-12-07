@@ -9,7 +9,7 @@
 
 ## Estado
 
-- Completo, fases 0–8. Rama `main`, sin remoto. Dev en `http://localhost:5173/` (si no responde: `npm run dev`).
+- Completo, fases 0–8. Rama `main`; GitHub: https://github.com/DAOC3/blocks-to-do (subido hasta fase 8/docs). Dev en `http://localhost:5173/` (si no responde: `npm run dev`).
 - Ejecutar: `npm install` · `npm run dev` · `npm run build`. Dependencias: react, react-dom, tailwindcss, @tailwindcss/vite (+ vite y plugin-react). Sin TypeScript.
 - Avisos de entorno: en este PC `node`/`npm`/`git` no estaban en PATH (usé portables en `Temp\opencode\tools`); en PowerShell usar `npm.cmd`. `npm install` en `G:` (disco sincronizado) puede fallar: instalar en staging en `C:` y copiar `node_modules`.
 
@@ -37,5 +37,6 @@
 
 ## Git y verificación
 
+- **GitHub solo se actualiza cuando el usuario diga que está listo para enviar**: solo versiones funcionales/completas verificadas. Commits locales por fase sí; push, solo tras su aviso explícito.
 - Identidad local provisional `ospin <ospin@localhost>` (no hay global): cambiarla por la real en este repo si se quiere firmar bien.
 - Sin suite de tests ni script `test`: verificar con `npm run build` + navegador en cada cambio.

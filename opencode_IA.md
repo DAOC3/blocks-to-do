@@ -11,11 +11,12 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 - Habla español, a veces con faltas y abreviaturas. Responder en español claro y sencillo; no corregir su ortografía.
 - Quiere respuestas **resumidas, no largas** (lo pidió expresamente). En fases: qué se hizo + archivos tocados + verificación + commit, breve, y esperar su verificación antes de seguir.
 - Trabaja **por fases numeradas** con commit al terminar cada una (mensaje exacto el que él dicta). No adelantarse a fases futuras: hacer solo lo pedido.
+- **GitHub bajo demanda (regla explícita del usuario)**: los commits locales se hacen por fase, pero **el push a GitHub solo se hace cuando él diga que ya está para enviar al repositorio**. En GitHub van únicamente versiones funcionales/completas verificadas, nunca trabajo a medias ni automático tras cada cambio.
 
 ## El proyecto en una vista
 
 - Kanban personal en `G:\Mi unidad\proyecto yt`: tres columnas **Pendiente / En progreso / Hecho**, tareas con título, descripción, categoría, prioridad y fechas.
-- Rama `main`, **sin remoto**. Identidad git local provisional: `ospin <ospin@localhost>` (no hay global; cambiar si el usuario quiere firmar con la suya).
+- Rama `main`; remoto `origin` = `https://github.com/DAOC3/blocks-to-do.git` (repo público `DAOC3/blocks-to-do`, creado con `gh` tras la autorización OAuth del usuario; primer push con todo el historial hasta `41d546d`). Identidad git local provisional: `ospin <ospin@localhost>` (no hay global; cambiar si el usuario quiere firmar con la suya).
 - Dev server: `http://localhost:5173/` mientras Vite siga en marcha (`npm run dev` con `npm.cmd` en PowerShell y PATH ajustado, ver Entorno).
 
 ## Historia por fases (para no repetir ni contradecir decisiones)
@@ -30,6 +31,7 @@ Este archivo es la memoria de trabajo del asistente sobre el proyecto **Blocks T
 - **fix `879666a`** — sin tareas guardadas, al recargar vuelven las de ejemplo (ver Persistencia).
 - **7 `6afe85c`** — responsive táctil (ver Visual/interacción).
 - **8 `b413e18`** — `Header` con búsqueda + filtro de categoría, estado vacío y pulido de foco.
+- **GitHub (tras la fase 8)** — repo `DAOC3/blocks-to-do` creado y `main` pusheado a petición expresa del usuario; desde ahí rige la regla de push solo bajo su aviso explícito.
 
 ## Arquitectura
 
@@ -98,6 +100,7 @@ Origen: el `CLAUDE.md` citado en la fase 0 **nunca existió** en la carpeta ni e
 
 ## Pendiente / a futuro
 
+- **Regla GitHub permanente:** no pushear al terminar cambios/fases automáticamente; esperar el aviso explícito del usuario («ya está para enviar») y comprobar antes que la versión es funcional/completa. Al pushear, se suben todos los commits locales acumulados y verificados.
 - Nada de funcionalidad pendiente: fases 0–8 hechas y verificadas por el usuario según sus mensajes.
 - Si el usuario pasa su `CLAUDE.md`, otra paleta o fuentes: anotar aquí los valores exactos y la fecha, cambiar tokens en `index.css`, mantener el resumen en `opencode.md`.
 - Si pide más cambios visuales: seguir este estilo (tokens, radios, foco, 44px/16px) salvo que diga lo contrario, y registrar la decisión aquí.
